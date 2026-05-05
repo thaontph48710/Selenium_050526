@@ -1,10 +1,13 @@
 package common;
 
 import com.drivers.DriverManager;
+import com.helpers.CaptureHelper;
 import com.helpers.PropertiesHelper;
+import com.helpers.SystemHelper;
 import com.keywors.WebUI;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.testng.ITestResult;
 import org.testng.annotations.*;
 import org.testng.asserts.SoftAssert;
 import pages.LoginPage;
@@ -23,7 +26,7 @@ public class BaseTest {
     @BeforeSuite
     public  void setupBeforeSuite() {
 //        System.out.println("-----Bắt đầu suite test-----");
-//        PropertiesHelper.loadAllFiles();
+        PropertiesHelper.loadAllFiles();
     }
 
     @BeforeMethod
@@ -32,9 +35,13 @@ public class BaseTest {
         System.out.println("Khởi tạo trình duyệt Chrome");
         WebDriver driver;
 
-        if (PropertiesHelper.getValue("browser").isEmpty()|| PropertiesHelper.getValue("browser")== null){
-            browersName = browersName;
-        } else {
+//        if (PropertiesHelper.getValue("browser").isBlank()|| PropertiesHelper.getValue("browser")== null){
+//            browersName = browersName;
+//        } else {
+//            browersName = PropertiesHelper.getValue("browser");
+//        }
+
+        if (PropertiesHelper.getValue("browser") != null && !PropertiesHelper.getValue("browser").isBlank()) {
             browersName = PropertiesHelper.getValue("browser");
         }
 
@@ -44,7 +51,7 @@ public class BaseTest {
                 ChromeOptions option = new ChromeOptions();
                 if(PropertiesHelper.getValue("headless").equalsIgnoreCase("true")) {
                     option.addArguments("--headless=new"); // chay headless
-                    option.addArguments("--window-size=1920,1080"); // set kich thuoc cua trinh duyet
+                    option.addArguments("--window-size=" + PropertiesHelper.getValue("window_size")); // set kich thuoc cua trinh duyet
                 }
                 driver = new ChromeDriver(option);
 
@@ -69,7 +76,11 @@ public class BaseTest {
 
 
     @AfterMethod (alwaysRun = true)
-    public void closeDriver() {
+    public void closeDriver(ITestResult result) {
+        if (ITestResult.FAILURE == result.getStatus()) {
+            CaptureHelper.taskSreenShot(result.getName()+ "_" + SystemHelper.getDateTimeNow());
+        }
+        CaptureHelper.stopRecord();
         if (DriverManager.getDriver() != null) {
             DriverManager.quit();
             System.out.println("Đóng trình duyệt nhennn");

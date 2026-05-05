@@ -1,5 +1,6 @@
 package testcase;
 
+import com.helpers.PropertiesHelper;
 import com.keywors.WebUI;
 import common.BaseTest;
 import org.testng.Assert;
@@ -62,6 +63,8 @@ public class LeadsTest extends BaseTest {
         leadsPage.verifyNewLeadInEdit(dropdownStatus, dropdownSource, dropdownAssigned, dropdownTag, leadsNameTest, address, position,
                 city, emailAddress, state, website, country, phone, zipCode,
                 leadValue, language, company, description, lastContacted, 1);
+
+//        PropertiesHelper.setValue("leadsNameTest", leadsNameTest);
     }
 
 

@@ -1,6 +1,8 @@
 package com.helpers;
 
 import java.io.File;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class SystemHelper {
 
@@ -9,5 +11,15 @@ public class SystemHelper {
     public static String getCurrentDir() {
         String current = System.getProperty("user.dir") + File.separator;
         return current;
+    }
+
+    public static String getDateTimeNow() {
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+        String formtted = now.format(formatter)
+                .replace(" ", "_")
+                .replace(":", "_")
+                .replace("-", "_");
+        return formtted;
     }
 }
