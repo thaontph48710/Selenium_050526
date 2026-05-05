@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+
+<suite name="Suite Demo Parallel DataProvider" verbose="1">
+<!-- Nhóm 1: 2 testcase chạy song song -->
+<test name=" Suite Demo Parallel DataProvider" parallel="methods" thread-count="2">
+    <classes>
+        <class name="Bai29_Data_Provider.DemoDataProvider">
+            <methods>
+                <include name="testAddTaskAndCheckNewTask"/>
+            </methods>
+        </class>
+    </classes>
+</test>
+
+</suite>
